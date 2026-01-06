@@ -1,0 +1,167 @@
+<%- include('partials/header') %>
+
+<style>
+    .job-detail-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .job-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+    
+    .job-header h2 {
+        font-size: 2em;
+        margin-bottom: 10px;
+    }
+    
+    .job-header h3 {
+        font-size: 1.3em;
+        opacity: 0.9;
+    }
+    
+    .detail-section {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .detail-section h4 {
+        color: #667eea;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+    }
+    
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .info-item {
+        padding: 15px;
+        background: white;
+        border-radius: 5px;
+        border-left: 4px solid #667eea;
+    }
+    
+    .info-label {
+        font-weight: bold;
+        color: #666;
+        font-size: 0.9em;
+        margin-bottom: 5px;
+    }
+    
+    .info-value {
+        color: #333;
+        font-size: 1.1em;
+    }
+    
+    .description {
+        line-height: 1.8;
+        color: #555;
+    }
+    
+    .apply-button {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 40px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 1.2em;
+        font-weight: bold;
+        margin-top: 20px;
+        transition: transform 0.2s;
+    }
+    
+    .apply-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+</style>
+
+<div class="job-detail-container">
+    <div class="job-header">
+        <h2><%= job.PositionTitle %></h2>
+        <h3><%= job.OrganizationName %></h3>
+    </div>
+    
+    <div class="detail-section">
+        <h4>📋 Job Information</h4>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Position ID</div>
+                <div class="info-value"><%= job.PositionID %></div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label">Location</div>
+                <div class="info-value"><%= job.PositionLocationDisplay %></div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label">Opening Date</div>
+                <div class="info-value">
+                    <%= new Date(job.PositionStartDate).toLocaleDateString() %>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label">Closing Date</div>
+                <div class="info-value">
+                    <%= new Date(job.PositionEndDate).toLocaleDateString() %>
+                </div>
+            </div>
+        </div>
+        
+        <% if (job.PositionRemuneration && job.PositionRemuneration.length > 0) { %>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">💰 Salary Range</div>
+                <div class="info-value">
+                    $<%= job.PositionRemuneration[0].MinimumRange %> - 
+                    $<%= job.PositionRemuneration[0].MaximumRange %>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-label">Pay Period</div>
+                <div class="info-value">
+                    <%= job.PositionRemuneration[0].RateIntervalCode || 'Not specified' %>
+                </div>
+            </div>
+        </div>
+        <% } %>
+    </div>
+    
+    <div class="detail-section">
+        <h4>📝 Job Description</h4>
+        <div class="description">
+            <%= job.UserArea?.Details?.JobSummary || 'No description available' %>
+        </div>
+    </div>
+    
+    <% if (job.QualificationSummary) { %>
+    <div class="detail-section">
+        <h4>✅ Qualifications</h4>
+        <div class="description">
+            <%= job.QualificationSummary %>
+        </div>
+    </div>
+    <% } %>
+    
+    <div style="text-align: center;">
+        <a href="<%= job.PositionURI %>" target="_blank" class="apply-button">
+            Apply Now on USAJOBS →
+        </a>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

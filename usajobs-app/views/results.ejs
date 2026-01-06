@@ -1,0 +1,248 @@
+<%- include('partials/header') %>
+
+<style>
+    .results-header {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 5px;
+    }
+    
+    .error-message {
+        background: #ffebee;
+        color: #c62828;
+        padding: 20px;
+        border-radius: 5px;
+        border-left: 4px solid #c62828;
+        margin-bottom: 20px;
+    }
+    
+    .no-results {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+    }
+    
+    .no-results h2 {
+        color: #999;
+        margin-bottom: 10px;
+    }
+    
+    .job-card {
+        background: white;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+    }
+    
+    .job-card:hover {
+        border-color: #667eea;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        transform: translateY(-2px);
+    }
+    
+    .job-title {
+        color: #333;
+        font-size: 1.4em;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+    
+    .job-agency {
+        color: #667eea;
+        font-size: 1.1em;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+    
+    .job-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 15px 0;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 5px;
+    }
+    
+    .detail-item {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .detail-label {
+        font-size: 0.85em;
+        color: #666;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .detail-value {
+        color: #333;
+    }
+    
+    .job-summary {
+        margin: 15px 0;
+        line-height: 1.6;
+        color: #555;
+    }
+    
+    .apply-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 12px 30px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: transform 0.2s;
+    }
+    
+    .apply-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 30px;
+        padding: 20px;
+    }
+    
+    .page-btn {
+        padding: 10px 20px;
+        background: #667eea;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+    
+    .page-btn:hover {
+        background: #764ba2;
+    }
+    
+    .page-btn.disabled {
+        background: #ccc;
+        pointer-events: none;
+        cursor: not-allowed;
+    }
+    
+    .page-info {
+        color: #666;
+        font-weight: bold;
+    }
+</style>
+
+<% if (error) { %>
+    <div class="error-message">
+        <strong>⚠️ Error:</strong> <%= error %>
+    </div>
+<% } %>
+
+<% if (jobs.length === 0 && !error) { %>
+    <div class="no-results">
+        <h2>😕 No jobs were found for your search.</h2>
+        <p>Try different keywords or adjust your filters.</p>
+    </div>
+<% } else if (jobs.length > 0) { %>
+    <div class="results-header">
+        <h2>Search Results</h2>
+        <% if (typeof totalJobs !== 'undefined') { %>
+            <p><strong><%= totalJobs %></strong> jobs found</p>
+        <% } %>
+        <% if (searchParams.keyword) { %>
+            <p>Keyword: <strong><%= searchParams.keyword %></strong></p>
+        <% } %>
+        <% if (searchParams.location) { %>
+            <p>Location: <strong><%= searchParams.location %></strong></p>
+        <% } %>
+    </div>
+    
+    <% jobs.forEach(function(item) { 
+        const job = item.MatchedObjectDescriptor;
+    %>
+        <div class="job-card">
+            <h3 class="job-title"><%= job.PositionTitle %></h3>
+            <div class="job-agency">📍 <%= job.OrganizationName %></div>
+            
+            <div class="job-details">
+                <div class="detail-item">
+                    <span class="detail-label">📍 Location</span>
+                    <span class="detail-value">
+                        <%= job.PositionLocationDisplay || 'Location not specified' %>
+                    </span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">💰 Salary Range</span>
+                    <span class="detail-value">
+                        <% if (job.PositionRemuneration && job.PositionRemuneration.length > 0) { %>
+                            $<%= job.PositionRemuneration[0].MinimumRange %> - $<%= job.PositionRemuneration[0].MaximumRange %>
+                        <% } else { %>
+                            Not specified
+                        <% } %>
+                    </span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">📅 Opening Date</span>
+                    <span class="detail-value">
+                        <%= new Date(job.PositionStartDate).toLocaleDateString() %>
+                    </span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">⏰ Closing Date</span>
+                    <span class="detail-value">
+                        <%= new Date(job.PositionEndDate).toLocaleDateString() %>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="job-summary">
+                <strong>Description:</strong>
+                <%= job.UserArea?.Details?.JobSummary?.substring(0, 300) || 'No description available' %>...
+            </div>
+            
+            <a href="<%= job.PositionURI %>" target="_blank" class="apply-btn">
+                Apply on USAJOBS →
+            </a>
+        </div>
+    <% }); %>
+    
+    <!-- Pagination -->
+    <div class="pagination">
+        <% 
+            const prevPage = currentPage - 1;
+            const nextPage = currentPage + 1;
+            const hasPrev = currentPage > 1;
+            const hasNext = currentPage < totalPages;
+            
+            // Build query string for pagination
+            let queryParams = new URLSearchParams(searchParams).toString();
+        %>
+        
+        <a href="/search?<%= queryParams %>&page=<%= prevPage %>" 
+           class="page-btn <%= !hasPrev ? 'disabled' : '' %>">
+            ← Previous
+        </a>
+        
+        <span class="page-info">
+            Page <%= currentPage %> of <%= totalPages %>
+        </span>
+        
+        <a href="/search?<%= queryParams %>&page=<%= nextPage %>" 
+           class="page-btn <%= !hasNext ? 'disabled' : '' %>">
+            Next →
+        </a>
+    </div>
+<% } %>
+
+<%- include('partials/footer') %>
