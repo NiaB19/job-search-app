@@ -1,14 +1,15 @@
 🇺🇸 USAJOBS Search Application
 
-A full-stack web application that allows users to search and explore live U.S. federal job listings using the official USAJOBS API. Built with Node.js, Express, and EJS, and deployed on Render, this project demonstrates real-world API integration, server-side rendering, pagination, and clean UI design.
-
+The USAJOBS Search Application is a full-stack software project built to support data-driven decision-making in job discovery and recruitment workflows. Developed using Node.js, Express, and dynamic HTML rendering with EJS, and deployed on Render, the application demonstrates core software engineering and platform engineering concepts, including API integration, debugging, testing software behavior, and workflow optimization.
 🔗 Live Demo
 
-👉 https://job-seeker-rrb5.onrender.com
+👉 https://job-seeker-w4tw.onrender.com
 
 📌 Overview
 
-The USAJOBS Search Application enables users to discover federal job opportunities by entering a required keyword and optionally filtering by location, job type, workplace setting (remote or hybrid), and results per page. Job listings are displayed in a paginated, user-friendly interface with detailed job views and direct links to apply on USAJOBS.gov.
+This application enables users to research and search U.S. federal job listings using real-time data from the official USAJOBS API. Users are required to enter a keyword and may optionally filter results by location, job type, workplace setting, and pagination controls. Results are rendered dynamically and presented in a structured interface that supports informed decision making throughout the recruitment and job selection process.
+
+While focused on recruitment use cases, the application mirrors broader industry workflows seen in retail, sales, pricing, and supply chain systems, where accurate data retrieval, filtering, and performance are critical.
 
 ⚙️ Tech Stack
 
@@ -34,11 +35,11 @@ Robust error handling (missing input, API authentication issues, rate limiting, 
 
 The backend uses Express and Axios to send authenticated requests to the USAJOBS Search API. User input is validated before dynamically building query parameters. API responses are parsed and rendered using EJS templates. Pagination is calculated using the total job count returned by the API, ensuring efficient navigation through large result sets.
 
-The frontend leverages reusable EJS partials for consistent layout and custom CSS for a responsive and accessible user interface. Job listings are displayed as styled cards showing key details such as title, agency, location, salary range, and posting dates.
+The frontend leverages reusable EJS partials for a consistent layout and custom CSS for a responsive and accessible user interface. Job listings are displayed as styled cards showing key details such as title, agency, location, salary range, and posting dates.
 
 🌐 Deployment
 
-This application is deployed on Render, with environment variables securely configured for USAJOBS API authentication. This demonstrates experience with cloud deployment, production configuration, and environment-based credential management.
+The application is deployed on Render using environment-based configuration and Git-based version control, demonstrating secure credential management and production deployment workflows. Development followed agile and scrum-inspired iteration, incorporating testing, debugging, and iterative enhancements driven by research and USAJOBS REST API integration.
 
 📁 Project Structure
 app.js
