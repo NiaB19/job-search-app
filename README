@@ -1,0 +1,96 @@
+🇺🇸 USAJOBS Search Application
+
+A full-stack web application that allows users to search and explore live U.S. federal job listings using the official USAJOBS API. Built with Node.js, Express, and EJS, and deployed on Render, this project demonstrates real-world API integration, server-side rendering, pagination, and clean UI design.
+
+🔗 Live Demo
+
+👉 https://job-seeker-rrb5.onrender.com
+
+📌 Overview
+
+The USAJOBS Search Application enables users to discover federal job opportunities by entering a required keyword and optionally filtering by location, job type, workplace setting (remote or hybrid), and results per page. Job listings are displayed in a paginated, user-friendly interface with detailed job views and direct links to apply on USAJOBS.gov.
+
+⚙️ Tech Stack
+
+Node.js · Express · EJS · Axios · JavaScript · HTML · CSS · dotenv · Morgan · Render
+
+✨ Features
+
+Live federal job search using the USAJOBS API
+
+Required keyword validation
+
+Optional filters (location, job type, workplace, results per page)
+
+Paginated job results
+
+Detailed job information pages
+
+Direct application links to USAJOBS.gov
+
+Robust error handling (missing input, API authentication issues, rate limiting, network errors)
+
+🧠 How It Works
+
+The backend uses Express and Axios to send authenticated requests to the USAJOBS Search API. User input is validated before dynamically building query parameters. API responses are parsed and rendered using EJS templates. Pagination is calculated using the total job count returned by the API, ensuring efficient navigation through large result sets.
+
+The frontend leverages reusable EJS partials for consistent layout and custom CSS for a responsive and accessible user interface. Job listings are displayed as styled cards showing key details such as title, agency, location, salary range, and posting dates.
+
+🌐 Deployment
+
+This application is deployed on Render, with environment variables securely configured for USAJOBS API authentication. This demonstrates experience with cloud deployment, production configuration, and environment-based credential management.
+
+📁 Project Structure
+app.js
+routes/
+  index.js
+  users.js
+views/
+  index.ejs
+  results.ejs
+  job.ejs
+  partials/
+    header.ejs
+    footer.ejs
+public/
+  stylesheets/
+    style.css
+.env
+
+🚀 Running Locally
+
+Install dependencies:
+
+npm install
+
+
+Create a .env file in the project root:
+
+USAJOBS_EMAIL=your_registered_email@example.com
+USAJOBS_API_KEY=your_usajobs_api_key
+
+
+Start the server:
+
+npm start
+
+
+Open:
+
+http://localhost:3000
+
+🌐 Routes
+
+/ – Job search homepage
+
+/search – Displays filtered job results with pagination
+
+/job/:id – Displays detailed job information
+
+📊 Data Source
+
+All job data is provided by the official USAJOBS.gov API.
+
+📄 License
+
+This project is intended for educational and demonstration purposes.
